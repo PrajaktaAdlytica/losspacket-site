@@ -1,4 +1,5 @@
 'use client';
+import { Team } from "./Team";
 import Link from 'next/link';
 import {useRef,type CSSProperties} from 'react';
 import {heroTheme} from '@/lib/hero-themes';
@@ -24,6 +25,7 @@ export function PageView({path}:{path:string}){const h=heroes.find(h=>h.route===
  {formKinds[path]&&<section id="inquiry" className="section container form-layout"><div><Chapter no="01" label="A consented next step"/><h2>{path==='/privacy/delete'?'A clear removal path.':'Start with the scope.'}</h2><p>{path==='/waitlist'?'Choose optional research updates separately from pilot interest. We do not treat an email opt-in as paid demand.':path==='/privacy/delete'?'No claim material or account is stored in this preview. A verified operator deletion contact is required before live intake.':'Share only your role and preparation context. A real claim packet would follow a separate, written handling agreement.'}</p><div className="next-step-note"><span className="micro">WHAT HAPPENS NEXT</span><p>This build prepares a local inquiry draft. Live form delivery, verified operator contact and lead analytics are not configured.</p><Link href="/controls" className="text-link">Review the boundaries <ArrowRight size={16}/></Link></div></div><InquiryForm kind={formKinds[path]}/></section>}
  {path==='/sign-in'&&<SignIn/>}
  {path==='/404'&&<section className="section container narrow"><h2>This page isn’t in the packet.</h2><p>Return to the product index or open the fictional case.</p><Button href="/products">Explore products</Button></section>}
+ {path === '/about' && <Team />}
  {!['/legal/privacy','/legal/terms','/privacy/delete','/waitlist','/contact','/pilot','/request-demo','/sign-in','/404'].includes(path)&&<ClosingCTA/>}
  </>;
 }
